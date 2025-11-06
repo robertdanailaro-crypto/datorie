@@ -1,0 +1,165 @@
+<!doctype html>
+
+<html lang="ro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cerere pentru Pavelus — 25</title>
+  <style>
+    :root{
+      --bg:#000000;
+      --card:#0a0a0f;
+      --accent:#a80aff;
+      --glow:#a80aff55;
+      --muted:#7a7a85;
+    }
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial}
+    body{
+      background:#000;
+      background-image:
+        repeating-linear-gradient(0deg, #000 0px, #000 2px, #050505 3px),
+        radial-gradient(circle at 20% 10%, rgba(168,10,255,0.09), transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(168,10,255,0.05), transparent 50%);
+      color:#e8e8e8;
+      display:flex;align-items:center;justify-content:center;
+    }
+    .card{
+      animation:pulse 2.8s infinite ease-in-out;
+      background:rgba(10,10,15,0.85);
+      border:1px solid rgba(168,10,255,0.15);
+      backdrop-filter:blur(6px);
+      border-radius:14px;
+      padding:30px;
+      width:min(760px,92%);
+      box-shadow:0 0 25px var(--glow), 0 0 80px #000 inset;
+      position:relative;
+      overflow:hidden;
+    }
+    .card::before{
+      content:"";
+      position:absolute;
+      top:0;left:0;right:0;bottom:0;
+      background:repeating-linear-gradient(
+        90deg,
+        transparent 0px,
+        transparent 3px,
+        rgba(168,10,255,0.04) 4px
+      );
+      pointer-events:none;
+      mix-blend-mode:screen;
+    }
+    h1{
+      margin:0 0 6px;
+      font-size:23px;
+      letter-spacing:1px;
+      text-shadow:0 0 8px var(--accent);
+    }
+    p.lead{margin:0 0 18px;color:var(--muted)}
+    .message{
+      background:rgba(255,255,255,0.03);
+      padding:20px;
+      border-radius:12px;
+      border:1px solid rgba(168,10,255,0.15);
+      box-shadow:0 0 12px rgba(168,10,255,0.15) inset;
+      font-family:monospace;
+      white-space:pre-wrap;
+      font-size:15px;
+    }
+    .actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+    button{
+      background:#0d0d13;
+      border:1px solid rgba(168,10,255,0.2);
+      padding:11px 16px;
+      border-radius:10px;
+      color:#e8e8e8;
+      cursor:pointer;
+      transition:0.2s;
+      font-size:14px;
+      box-shadow:0 0 10px rgba(168,10,255,0.12);
+    }
+    button:hover{
+      background:#140015;
+      box-shadow:0 0 12px rgba(168,10,255,0.25);
+      transform:translateY(-2px);
+    }
+    button.primary{
+      background:rgba(168,10,255,0.18);
+    }
+    .small{font-size:13px;color:var(--muted);margin-top:10px}
+    footer{margin-top:14px;font-size:12px;color:var(--muted)}
+  @keyframes pulse{
+      0%{box-shadow:0 0 20px var(--glow),0 0 60px #000 inset;}
+      50%{box-shadow:0 0 45px var(--glow),0 0 90px #000 inset;}
+      100%{box-shadow:0 0 20px var(--glow),0 0 60px #000 inset;}
+    }
+  </style>
+</head>
+<body>
+  <main class="card" role="main">
+    <h1>Cerere — Pavelus</h1>
+    <p class="lead">Pagina generează automat mesajul pe care îl poți copia sau trimite.</p><div id="msg" class="message" contenteditable="false"></div>
+
+<div class="actions">
+  <button id="copyBtn">Copiază mesaj</button>
+  <button id="waBtn" class="primary">Deschide WhatsApp (trimite)</button>
+  <button id="editBtn">Editează</button>
+</div>
+<div class="small">Mesajul este generat automat când încarci pagina. Apasă "Editează" pentru a-l modifica înainte de trimitere.</div>
+<footer>© Cerere rapidă • scrisă pentru tine</footer>
+
+  </main>  <script>
+    // Mesaj implicit (poți schimba textul aici)
+    const defaultMessage = "PAVELUSSS, frate al haosului cosmic — dă-mi 25 și-ți jur că universul îți pune +10 karma instant.
+
+Nu te las în beznă, ți-i dau înapoi mai repede decât un glitch la boss fight. ⚡👹";
+
+    const msgEl = document.getElementById('msg');
+    const copyBtn = document.getElementById('copyBtn');
+    const waBtn = document.getElementById('waBtn');
+    const editBtn = document.getElementById('editBtn');
+
+    function setMessage(text){
+      msgEl.textContent = text;
+    }
+
+    // La încărcare: setează mesajul
+    window.addEventListener('load', ()=>{
+      setMessage(defaultMessage);
+    });
+
+    // Copiere în clipboard
+    copyBtn.addEventListener('click', async ()=>{
+      try{
+        await navigator.clipboard.writeText(msgEl.textContent);
+        copyBtn.textContent = 'Copiat!';
+        setTimeout(()=> copyBtn.textContent = 'Copiază mesaj', 1400);
+      }catch(e){
+        alert('Nu am putut copia automat. Selectează și copiază manual.');
+      }
+    });
+
+    // Deschide WhatsApp cu textul (web.whatsapp)
+    waBtn.addEventListener('click', ()=>{
+      const text = encodeURIComponent(msgEl.textContent);
+      // folosește api:// pentru telefon sau web
+      const waUrl = `https://wa.me/?text=${text}`;
+      window.open(waUrl, '_blank');
+    });
+
+    // Permite editare rapidă
+    editBtn.addEventListener('click', ()=>{
+      const isEditable = msgEl.getAttribute('contenteditable') === 'true';
+      if(!isEditable){
+        msgEl.setAttribute('contenteditable','true');
+        msgEl.focus();
+        editBtn.textContent = 'Gata';
+      }else{
+        msgEl.setAttribute('contenteditable','false');
+        editBtn.textContent = 'Editează';
+      }
+    });
+
+    // Dacă vrei ca pagina să arate mesajul imediat în chat (alert) — opțional
+    // alert(defaultMessage);
+  </script></body>
+</html>
